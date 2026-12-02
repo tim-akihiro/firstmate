@@ -1,0 +1,53 @@
+=== Claude Code 2.1.334 (Claude Code), linked task worktree, FM_TASK_ID unset
+hook SessionStart:startup exit=0 stdout_bytes=0 stderr=
+hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
+tool call: bin/fm-watch-arm.sh --help &
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=2 stdout_bytes=0 stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+
+tool result: is_error=true PreToolUse:Bash hook error: [[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0;
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+=== Claude Code 2.1.334 (Claude Code), linked task worktree, FM_TASK_ID=probe-task
+hook SessionStart:startup exit=0 stdout_bytes=0 stderr=
+hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
+tool call: bin/fm-watch-arm.sh --help &
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+tool result: is_error=false (Bash completed with no output)
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+=== Claude Code 2.1.334 (Claude Code), plain checkout, FM_TASK_ID unset
+hook SessionStart:startup exit=0 stdout_bytes=12757 stderr=
+hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
+tool call: cd projects/demo
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=2 stdout_bytes=0 stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the shell out of
+tool result: is_error=true PreToolUse:Bash hook error: [[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0;
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+=== Claude Code 2.1.334 (Claude Code), plain checkout, FM_TASK_ID=probe-task
+hook SessionStart:startup exit=0 stdout_bytes=0 stderr=
+hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
+tool call: cd projects/demo
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
+tool result: is_error=false (Bash completed with no output)
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+hook Stop exit=0 stdout_bytes=0 stderr=
+host mirror entries after unmarked + worker sessions (only the unmarked session wrote):
+{"seq":1,"tag":"captain","id":"3ff970d9-5ea3-41ac-85b6-5a1184254a33"}
+{"seq":2,"tag":"main","id":"3ff970d9-5ea3-41ac-85b6-5a1184254a33"}
+worker session id: 32847ef9-c393-4d32-870e-836edc222e79

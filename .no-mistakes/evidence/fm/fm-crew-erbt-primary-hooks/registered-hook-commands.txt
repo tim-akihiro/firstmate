@@ -1,0 +1,13 @@
+# Registered hook commands run verbatim against the real scripts (payload: bin/fm-watch-arm.sh --help &)
+codex-arm    FM_TASK_ID=unset  rc=2 out={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+{"decision":"deny","reason":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+codex-Stop   FM_TASK_ID=unset  rc=0 out={}
+cursor-arm   FM_TASK_ID=unset  rc=0 out={"permission":"deny","user_message":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+grok-arm     FM_TASK_ID=unset  rc=2 out={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+{"decision":"deny","reason":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+agy-arm      FM_TASK_ID=unset  rc=0 out={"decision":"deny","reason":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+codex-arm    FM_TASK_ID=probe  rc=0 out=
+codex-Stop   FM_TASK_ID=probe  rc=0 out={}
+cursor-arm   FM_TASK_ID=probe  rc=0 out=
+grok-arm     FM_TASK_ID=probe  rc=0 out=
+agy-arm      FM_TASK_ID=probe  rc=0 out=

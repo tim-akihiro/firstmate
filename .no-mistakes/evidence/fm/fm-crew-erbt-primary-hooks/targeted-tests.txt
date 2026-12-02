@@ -1,0 +1,32 @@
+## tests/fm-primary-hook-scope.test.sh
+ok - shared primary scope is inert for task workers and active for the primary session
+ok - claude command hooks are active in primary sessions and inert in task workers
+{}
+{}
+ok - codex command hooks are active in primary sessions and inert in task workers
+ok - cursor command hooks are active in primary sessions and inert in task workers
+ok - grok-cd command hooks are active in primary sessions and inert in task workers
+ok - grok-pretool command hooks are active in primary sessions and inert in task workers
+ok - grok-sessionstart command hooks are active in primary sessions and inert in task workers
+ok - grok-turnend command hooks are active in primary sessions and inert in task workers
+ok - Cursor hook stdout excludes login profile output
+ok - OpenCode primary plugins are active in primary sessions and inert in task workers
+ok - Pi and omp primary extensions are active in primary sessions and inert in task workers
+rc=0
+## tests/fm-arm-pretool-check.test.sh
+ok - unknown CLI flag is rejected
+ok - stdin grok schema (toolInput.command): denied with Grok-shaped stdout JSON
+ok - stdin claude/codex schema (tool_input.command): blessed shape allowed
+ok - stdin claude/codex schema (tool_input.command): backgrounded shape denied
+ok - stdin: unrelated command is a fast allow
+ok - transport prefilter is a strict superset: non-fm-watch fast-allows, every fm-watch and quoting-decoder-marker command reaches the classifier
+ok - fail-open: empty stdin
+ok - fail-open: unparseable JSON on stdin
+ok - fail-open: missing jq on stdin path
+ok - fail-open: missing classifier runtime
+ok - --claude: stdout empty, stderr carries hookSpecificOutput deny JSON
+ok - default mode: stdout carries Grok-shaped decision JSON on deny
+ok - allow is silent on both stdout and stderr in default and --claude mode
+ok - --agy denies when unmarked and stands down silently under FM_TASK_ID
+ok - bin/fm-arm-pretool-check.sh is clean under bin/fm-lint.sh
+rc=0

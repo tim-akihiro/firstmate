@@ -1,0 +1,15 @@
+Real CLIs, throwaway plain checkout, local stub model that requests: bin/fm-watch-arm.sh --help &
+=== OpenCode 1.19.6, FM_TASK_ID unset
+{"status":"error","input":{"command":"bin/fm-watch-arm.sh --help &","description":"probe"},"error":"{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\"},\"systemMessage\":\"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown\"}","output":null}
+=== OpenCode 2.4.3, FM_TASK_ID unset
+{"tool":"shell","status":"error","input":{"command":"bin/fm-watch-arm.sh --help &","description":"probe"},"error":"{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\"},\"systemMessage\":\"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown\"}","output":null}
+=== Pi 1.7.0, FM_TASK_ID unset
+{"isError":true,"text":"{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\"},\"systemMessage\":\"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown\"}"}
+Firstmate tools registered: fm_branch_outcomes fm_branch_processed fm_watch_arm_pi 
+=== OpenCode 1.19.6, FM_TASK_ID=probe
+{"status":"completed","input":{"command":"bin/fm-watch-arm.sh --help &","description":"probe"},"error":null,"output":"usage: fm-watch-arm.sh [--restart | --stop | --take-over ARM_PID | --handling-delivered GENERATION --watcher-pid PID]\n"}
+=== OpenCode 2.4.3, FM_TASK_ID=probe
+{"tool":"shell","status":"completed","input":{"command":"bin/fm-watch-arm.sh --help &","description":"probe"},"error":null,"output":"usage: fm-watch-arm.sh [--restart | --stop | --take-over ARM_PID | --handling-delivered GENERATION --watcher-pid PID]\n"}
+=== Pi 1.7.0, FM_TASK_ID=probe
+{"isError":false,"text":"usage: fm-watch-arm.sh [--restart | --stop | --take-over ARM_PID | --handling-delivered GENERATION --watcher-pid PID]\n"}
+Firstmate tools registered: 

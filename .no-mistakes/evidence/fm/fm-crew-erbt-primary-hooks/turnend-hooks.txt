@@ -1,0 +1,5 @@
+# Turn-end hooks, real scripts, task t1 in flight, no watcher
+codex FM_TASK_ID=unset rc=2 out=●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ●  TURN WOULD END BLIND - SUPERVISION IS 
+claude FM_TASK_ID=unset rc=2 out=●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ●  TURN WOULD END BLIND - SUPERVISION IS 
+codex FM_TASK_ID=probe rc=0 out={}
+claude FM_TASK_ID=probe rc=0 out=

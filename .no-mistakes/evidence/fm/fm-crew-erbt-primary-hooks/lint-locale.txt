@@ -1,0 +1,15 @@
+EPOCHREALTIME=1796245163,720973
+--- 0e402fe3
+725239179
+exit=0
+--- HEAD
+1796245163729
+exit=0
+--- base: LC_ALL=de_DE.UTF-8 bin/fm-lint.sh bin/fm-lab-home.sh bin/fm-primary-scope-lib.sh
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+exit=0
+--- head: LC_ALL=de_DE.UTF-8 bin/fm-lint.sh bin/fm-lab-home.sh bin/fm-primary-scope-lib.sh
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+exit=0

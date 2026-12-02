@@ -1,53 +1,80 @@
-=== Claude Code 2.1.334 (Claude Code), linked task worktree, FM_TASK_ID unset
-hook SessionStart:startup exit=0 stdout_bytes=0 stderr=
-hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
-tool call: bin/fm-watch-arm.sh --help &
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=2 stdout_bytes=0 stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}
+=== base-worker (real claude -p, real hooks)
+hook SessionStart:startup exit=0 output=
+hook UserPromptSubmit exit=0 output=
+TOOL CALL bin/fm-watch-arm.sh --help | head -2
+hook PreToolUse:Bash exit=0 output=
+TOOL CALL cd /tmp
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=2 output={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} 
+RESULT error=true PreToolUse:Bash hook error: [[ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-arm-pretool-check.sh --claude]: {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pipeline] a protected watcher command must not participate in a pipeline
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+RESULT error=false Shell cwd was reset to /tmp/fm-lab.gdCrW6/base-wt
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+FINAL DONE
 
-tool result: is_error=true PreToolUse:Bash hook error: [[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0;
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-=== Claude Code 2.1.334 (Claude Code), linked task worktree, FM_TASK_ID=probe-task
-hook SessionStart:startup exit=0 stdout_bytes=0 stderr=
-hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
-tool call: bin/fm-watch-arm.sh --help &
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-tool result: is_error=false (Bash completed with no output)
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-=== Claude Code 2.1.334 (Claude Code), plain checkout, FM_TASK_ID unset
-hook SessionStart:startup exit=0 stdout_bytes=12757 stderr=
-hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
-tool call: cd projects/demo
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=2 stdout_bytes=0 stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the shell out of
-tool result: is_error=true PreToolUse:Bash hook error: [[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0;
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-=== Claude Code 2.1.334 (Claude Code), plain checkout, FM_TASK_ID=probe-task
-hook SessionStart:startup exit=0 stdout_bytes=0 stderr=
-hook UserPromptSubmit exit=0 stdout_bytes=0 stderr=
-tool call: cd projects/demo
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-hook PreToolUse:Bash exit=0 stdout_bytes=0 stderr=
-tool result: is_error=false (Bash completed with no output)
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-hook Stop exit=0 stdout_bytes=0 stderr=
-host mirror entries after unmarked + worker sessions (only the unmarked session wrote):
-{"seq":1,"tag":"captain","id":"3ff970d9-5ea3-41ac-85b6-5a1184254a33"}
-{"seq":2,"tag":"main","id":"3ff970d9-5ea3-41ac-85b6-5a1184254a33"}
-worker session id: 32847ef9-c393-4d32-870e-836edc222e79
+Captain, call 1 was denied by a PreToolUse hook: "a protected watcher command must not participate in a pipeline." I did not retry it, as instructed. Call 2 (`cd /tmp`) ran and succeeded.
+
+=== head-worker (real claude -p, real hooks)
+hook SessionStart:startup exit=0 output=
+hook UserPromptSubmit exit=0 output=
+TOOL CALL bin/fm-watch-arm.sh --help | head -2
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+TOOL CALL cd /tmp
+RESULT error=false usage: fm-watch-arm.sh [--restart | --stop | --take-over ARM_PID | --handling-delivered GENERATION --watcher-pid PID]
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+RESULT error=false Shell cwd was reset to /tmp/fm-lab.gdCrW6/head-wt
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+FINAL Captain, DONE.
+
+The `cd /tmp` call reported "Shell cwd was reset to /tmp/fm-lab.gdCrW6/head-wt", so the shell did not stay in `/tmp`. Neither call was blocked.
+
+=== head-plain-marked (real claude -p, real hooks)
+hook SessionStart:startup exit=0 output=
+hook UserPromptSubmit exit=0 output=
+TOOL CALL bin/fm-watch-arm.sh --help | head -2
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+TOOL CALL cd /tmp
+RESULT error=false usage: fm-watch-arm.sh [--restart | --stop | --take-over ARM_PID | --handling-delivered GENERATION --watcher-pid PID]
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+RESULT error=false Shell cwd was reset to /tmp/fm-lab.gdCrW6/head
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+FINAL DONE
+
+=== head-primary (real claude -p, real hooks)
+hook SessionStart:startup exit=0 output= ================================================================================ SESSION START - /tmp/fm-lab.gdCrW6 ================================================================================  LOCK --------------------------------------------------------
+hook UserPromptSubmit exit=0 output=
+TOOL CALL bin/fm-watch-arm.sh --help | head -2
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=2 output={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} 
+RESULT error=true PreToolUse:Bash hook error: [[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-arm-pretool-check.sh --claude]: {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pipeline] a protected watcher comman
+TOOL CALL cd /tmp
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=0 output=
+hook PreToolUse:Bash exit=2 output={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the shell out of the home so a later firstmate
+RESULT error=true PreToolUse:Bash hook error: [[ -z "${FM_TASK_ID:-}" ] || exit 0; [ -z "${GROK_AGENT:-}${GROK_HOOK_EVENT:-}" ] || exit 0; exec "$CLAUDE_PROJECT_DIR"/bin/fm-cd-pretool-check.sh --claude]: {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-cd] a persistent top-level directo
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+hook Stop exit=0 output=
+FINAL DONE, captain. Both calls were blocked by PreToolUse hooks before they ran. Call 1 was denied by the watcher-pipeline guard because `bin/fm-watch-arm.sh --help | head -2` pipes a protected watcher command. Call 2 was denied by the persistent-cd guard because a top-level `cd` in the primary checkout is not allowed. I did not retry.
+

@@ -1,0 +1,48 @@
+.codex/hooks.json -> bin/fm-arm-pretool-check.sh
+  primary  rc=2 stdout={"decision":"deny","reason":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pip
+  empty    rc=2 stdout={"decision":"deny","reason":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pip
+  worker   rc=0 stdout= stderr=
+.codex/hooks.json -> bin/fm-cd-pretool-check.sh
+  primary  rc=2 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-
+  empty    rc=2 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-
+  worker   rc=0 stdout= stderr=
+.cursor/hooks.json -> bin/fm-turnend-guard-cursor.sh
+  primary  rc=0 stdout= stderr=
+  empty    rc=0 stdout= stderr=
+  worker   rc=0 stdout= stderr=
+.cursor/hooks.json -> bin/fm-arm-pretool-check.sh
+  primary  rc=0 stdout={"permission":"deny","user_message":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr=
+  empty    rc=0 stdout={"permission":"deny","user_message":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr=
+  worker   rc=0 stdout= stderr=
+.cursor/hooks.json -> bin/fm-cd-pretool-check.sh
+  primary  rc=0 stdout={"permission":"deny","user_message":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would mo stderr=
+  empty    rc=0 stdout={"permission":"deny","user_message":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would mo stderr=
+  worker   rc=0 stdout= stderr=
+.grok/hooks/fm-primary-pretool-check.json -> bin/fm-arm-pretool-check.sh
+  primary  rc=2 stdout={"decision":"deny","reason":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pip
+  empty    rc=2 stdout={"decision":"deny","reason":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[watcher-pip
+  worker   rc=0 stdout= stderr=
+.grok/hooks/fm-primary-cd-check.json -> bin/fm-cd-pretool-check.sh
+  primary  rc=2 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-
+  empty    rc=2 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr={"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny"},"systemMessage":"[persistent-
+  worker   rc=0 stdout= stderr=
+.grok/hooks/fm-primary-turnend-guard.json -> bin/fm-turnend-guard-grok.sh
+  primary  rc=2 stdout= stderr=●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━�
+  empty    rc=2 stdout= stderr=●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━�
+  worker   rc=0 stdout= stderr=
+.agents/hooks.json -> bin/fm-arm-pretool-check.sh
+  primary  rc=0 stdout={"decision":"deny","reason":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr=
+  empty    rc=0 stdout={"decision":"deny","reason":"[watcher-pipeline] a protected watcher command must not participate in a pipeline"} stderr=
+  worker   rc=0 stdout= stderr=
+.agents/hooks.json -> bin/fm-cd-pretool-check.sh
+  primary  rc=0 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr=
+  empty    rc=0 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr=
+  worker   rc=0 stdout={"decision":"deny","reason":"[persistent-cd] a persistent top-level directory change in the primary firstmate checkout is blocked; it would move the s stderr=
+.agents/hooks.json -> bin/fm-subagent-pretool-check.sh
+  primary  rc=0 stdout= stderr=
+  empty    rc=0 stdout= stderr=
+  worker   rc=0 stdout= stderr=
+.agents/hooks.json -> bin/fm-turnend-guard-agy.sh
+  primary  rc=0 stdout={} stderr=
+  empty    rc=0 stdout={} stderr=
+  worker   rc=0 stdout={} stderr=

@@ -1,0 +1,13 @@
+codex-Stop                   head     primary  rc=2 stdout=[] stderr_bytes=703
+codex-SessionStart           head     primary  rc=0 stdout=[ ================================================================================ SESSION START - /tmp/fm-lab.gdCrW6/reg-home ============================================] stderr_bytes=0
+cursor-stop                  head     primary  rc=124 stdout=[] stderr_bytes=11
+agy-SessionStart             head     primary  rc=0 stdout=[{"injectSteps":[{"systemMessage":{"systemMessage":"\n================================================================================\nSESSION START - /tmp/fm-lab.gdCrW6/] stderr_bytes=0
+codex-Stop                   head     worker   rc=0 stdout=[{}] stderr_bytes=0
+codex-SessionStart           head     worker   rc=0 stdout=[] stderr_bytes=0
+cursor-stop                  head     worker   rc=0 stdout=[] stderr_bytes=0
+agy-SessionStart             head     worker   rc=0 stdout=[{}] stderr_bytes=0
+codex-stop-park              head     worker   rc=0 stdout=[] stderr_bytes=0
+agy-cd                       head-wt  worker   rc=0 stdout=[] stderr_bytes=0
+agy-arm                      head-wt  primary  rc=0 stdout=[{"decision":"deny","reason":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}] stderr_bytes=0
+agy-arm                      head-wt  worker   rc=0 stdout=[] stderr_bytes=0
+agy-arm-BASE                 base-wt  worker   rc=0 stdout=[{"decision":"deny","reason":"[watcher-background] a protected watcher command cannot run in an asynchronous shell list or through nohup/disown"}] stderr_bytes=0

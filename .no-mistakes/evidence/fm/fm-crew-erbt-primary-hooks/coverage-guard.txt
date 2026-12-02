@@ -1,0 +1,26 @@
+$ bin/fm-test-run.sh --check-coverage   # with the new hint
+FM_TEST_COVERAGE ok total=351 parallel=27 parallel_max_ms=1243475 parallel_imbalance_ms=213 parallel_unhinted=0 serial=308 serial_shards=19 serial_unhinted=6 serial_max_ms=940120 serial_budget_ms=900000 herdr=16
+exit=0
+
+$ same, with the fm-primary-hook-scope hint removed
+fm-test-run: coverage guard: a portable serial shard packs above the 900000ms target with more than one script
+fm-test-run: refresh CI hints and rebalance or add shards; do not raise the job timeout: docs/fm-test-portable-shards.md
+shard 2: 901573ms n=6
+shard 3: 901570ms n=16
+shard 4: 901568ms n=16
+shard 5: 901540ms n=16
+shard 6: 901558ms n=15
+shard 7: 901572ms n=17
+shard 8: 901567ms n=17
+shard 9: 901546ms n=18
+shard 10: 901560ms n=19
+shard 11: 901573ms n=18
+shard 12: 901572ms n=17
+shard 13: 901570ms n=17
+shard 14: 901570ms n=19
+shard 15: 901538ms n=19
+shard 16: 901570ms n=19
+shard 17: 901559ms n=20
+shard 18: 901556ms n=19
+shard 19: 901558ms n=19
+exit=1

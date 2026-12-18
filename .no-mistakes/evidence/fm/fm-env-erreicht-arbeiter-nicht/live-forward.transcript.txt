@@ -1,0 +1,73 @@
+== tmux server env has FWD_LIVE_SECRET? -> unknown variable: FWD_LIVE_SECRET
+
+### S1 forward enabled: value reaches worker, not scrollback
+spawn exit=0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8N9wBv/home
+warning: /tmp/fm-lab.8N9wBv/home/data/fwd-a1/launch-brief.md records no ship branch; defaulting to legacy branch fm/fwd-a1
+warning: /tmp/fm-lab.8N9wBv/home/data/fwd-a1/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+spawned fwd-a1 harness=sh kind=ship mode=no-mistakes yolo=off window=firstmate:fm-fwd-a1 worktree=/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1
+PASS worker received exact value byte-for-byte
+worker FWD_LIVE_UNSET=unset
+worker window: firstmate:fm-fwd-a1
+--- worker pane scrollback ---
+treehouse get
+akihiro@claude-ubuntu:/tmp/fm-lab.8N9wBv/p1$ treehouse get
+🌳 Setting up worktree...
+🌳 Entered worktree at /tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1. Type 'exit' to return.
+akihiro@claude-ubuntu:/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1$ cd -- '/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1'
+akihiro@claude-ubuntu:/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1$ export GOTMPDIR=/tmp/fm-fwd-a1/gotmp
+akihiro@claude-ubuntu:/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1$ export COMPACT_ADVISER_DISABLE=1
+akihiro@claude-ubuntu:/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1$ export FM_TASK_ID=fwd-a1
+akihiro@claude-ubuntu:/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1$ export FM_HOME='/tmp/fm-lab.8N9wBv/home'
+akihiro@claude-ubuntu:/tmp/fm-treehouse-pool.oMsaCp/.treehouse/p1-dcc096/1/p1$ . '/tmp/fm-fwd-a1+d9db9c783adde0b26d38f1d16b707d068540ef660321c4f064514324f280f0e3/launch.s1797600847.2390753.28672.sh'
+--- end ---
+PASS secret absent from pane scrollback
+PASS secret absent from spawn output
+PASS no launch file carrying the value left on disk
+server global env still lacks it -> unknown variable: FWD_LIVE_SECRET
+
+### S2 no config file: value NOT forwarded (opt-in)
+spawn exit=0
+PASS worker did not receive the value (staleness gap remains without opt-in)
+
+### S3 refused names: FM_* and CLAUDE_CONFIG_DIR refused before any pane
+FM_HOME: exit=1 windows 3->3 :: error: config/launch-env-forward names FM_HOME, which firstmate sets for the worker itself; remove that line
+PASS FM_HOME refused, no pane
+CLAUDE_CONFIG_DIR: exit=1 windows 3->3 :: error: config/launch-env-forward names CLAUDE_CONFIG_DIR, which firstmate sets for the worker itself; remove that line
+PASS CLAUDE_CONFIG_DIR refused, no pane
+SPAWN_CALLER_ENV: exit=1 windows 3->3 :: error: config/launch-env-forward names SPAWN_CALLER_ENV, which firstmate sets for the worker itself; remove that line
+PASS SPAWN_CALLER_ENV refused, no pane
+
+### S4 malformed file (assignment) refused
+exit=1 :: error: config/launch-env-forward must contain one environment name per line, blank lines, or # comments
+PASS malformed refused
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/sendemail-validate': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/commit-msg': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/post-commit': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/post-merge': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/prepare-commit-msg': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/pre-push': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/pre-auto-gc': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/post-rewrite': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/applypatch-msg': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/post-checkout': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/pre-commit': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/pre-merge-commit': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/pre-rebase': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/post-applypatch': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a1.git-hooks/pre-applypatch': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/sendemail-validate': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/commit-msg': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/post-commit': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/post-merge': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/prepare-commit-msg': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/pre-push': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/pre-auto-gc': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/post-rewrite': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/applypatch-msg': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/post-checkout': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/pre-commit': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/pre-merge-commit': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/pre-rebase': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/post-applypatch': Permission denied
+rm: cannot remove '/tmp/fm-lab.8N9wBv/home/state/fwd-a2.git-hooks/pre-applypatch': Permission denied
